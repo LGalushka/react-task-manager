@@ -19,7 +19,7 @@
 
 1. Склонируйте репозиторий:
    ```bash
-   git clone [https://github.com/LGalushka/reaation"ct-task-manager.gitct-practice-1\practice-app]
+   git clone https://github.com
    ```
 2. Установите зависимости:
     ```bash
