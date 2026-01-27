@@ -1,4 +1,4 @@
-import React, { useState, type ChangeEvent } from "react";
+import React, { useEffect, useState, type ChangeEvent } from "react";
 import Tippy from "@tippyjs/react";
 import 'tippy.js/dist/tippy.css';
 
@@ -15,7 +15,14 @@ const App: React.FC =() => {
 
   const [taskInput, setTaskInput] = useState<string>('');
   const [selectInput, setSelectInput] = useState<Priority>('Среднее');
-  const [taskList, setTaskList] = useState<ITask[]>([]);
+  const [taskList, setTaskList] = useState<ITask[]>(() => {
+    const saved = localStorage.getItem('tasks');
+    return saved ? JSON.parse(saved) : []
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(taskList));
+  }, [taskList])
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>): void => {
     setTaskInput(e.target.value);
