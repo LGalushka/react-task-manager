@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type ChangeEvent } from "react";
+import React, { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import Tippy from "@tippyjs/react";
 import 'tippy.js/dist/tippy.css';
 
@@ -56,6 +56,24 @@ const App: React.FC =() => {
     setTaskList([]);
   };
 
+  //Аналитика списка (useMemo + reduce)
+  const stats = useMemo(() => {
+    return taskList.reduce(
+      (acc, task) => {
+        acc.total++;
+        if(task.priority === "Важно") acc.important++;
+        return acc;
+      },
+      {total: 0, important: 0}
+    );
+  }, [taskList])
+
+  //Сортировка (Sort)
+  const sortedTask = [...taskList].sort((a, b) => {
+    const priorityOrder: Record<string, number> = { 'Важно': 1, 'Среднее': 2, 'Не срочно': 3};
+    return priorityOrder[a.priority] - priorityOrder[b.priority];
+  });
+
   return (
     <div className={s.container}>
       <h1 style={{ textAlign: 'center', marginBottom: '20px'}}>Мой список дел!</h1>
@@ -84,7 +102,7 @@ const App: React.FC =() => {
       </div>
 
       <ul className={s.list}>
-        {taskList.map((task, index) => (
+        {sortedTask.map((task, index) => (
           <li key={index} className={s.taskItem}>
             <div>
               <strong style={{ display: 'block', fontSize: '18px'}}>{task.title}</strong>
