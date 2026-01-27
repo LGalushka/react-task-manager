@@ -118,6 +118,10 @@ const App: React.FC =() => {
           </li>
         ))}
       </ul>
+      <div className={s.stats}>
+        <span>Всего задач: {stats.total}</span>
+        <span>🔥 Важных: {stats.important}</span>
+      </div>
       <button className={s.clearAllButton} onClick={clearAll}>Очистить все</button>
     </div>
   )
