@@ -33,7 +33,10 @@ const App: React.FC =() => {
   };
 
   const addTask = (): void => {
-    if(taskInput.trim() !== ''){
+    if(taskInput.trim() === ''){
+      alert('Название задачи не может быть пустым!');
+      return;
+    }else {
       const newTask: ITask = {
         title: taskInput,
         priority: selectInput
@@ -41,8 +44,9 @@ const App: React.FC =() => {
       setTaskList([...taskList, newTask]);
       setTaskInput('');
       setSelectInput('Среднее');
-    }
+    }      
   };
+
 
   const deleteTask = (indexToDelete: number): void => {
     setTaskList(taskList.filter((_, i) => i !== indexToDelete));
