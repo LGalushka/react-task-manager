@@ -36,15 +36,14 @@ const App: React.FC =() => {
     if(taskInput.trim() === ''){
       alert('Название задачи не может быть пустым!');
       return;
-    }else {
+    }
       const newTask: ITask = {
         title: taskInput,
         priority: selectInput
       };
       setTaskList([...taskList, newTask]);
       setTaskInput('');
-      setSelectInput('Среднее');
-    }      
+      setSelectInput('Среднее');          
   };
 
 
