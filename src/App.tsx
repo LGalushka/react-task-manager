@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useState, type ChangeEvent } from "react";
-import Tippy from "@tippyjs/react";
-import 'tippy.js/dist/tippy.css';
 
 import s from "./App.module.css";
+import { TaskItem } from "./components/TaskItem";
 
 type Priority = "Важно" | "Среднее" | "Не срочно";
 
-interface ITask {
+export interface ITask {
   title: string;
   priority: Priority;
 }
@@ -103,19 +102,12 @@ const App: React.FC =() => {
 
       <ul className={s.list}>
         {sortedTask.map((task, index) => (
-          <li key={index} className={s.taskItem}>
-            <div>
-              <strong style={{ display: 'block', fontSize: '18px'}}>{task.title}</strong>
-              <small style={{
-                color: task.priority === 'Важно' ? '#ef4444' : '#64748b', fontWeight: 'bold'
-              }}>{task.priority}</small>
-            </div>
-            <Tippy content="Это уладит задачу навсегда">
-            <button className={s.deleteButton} 
-            onClick={() => deleteTask(index)}            
-            >Удалить</button>
-            </Tippy>
-          </li>
+          <TaskItem
+          key={index}
+          task={task}
+          index={index}
+          onDelete={deleteTask}
+          />
         ))}
       </ul>
       <div className={s.stats}>
