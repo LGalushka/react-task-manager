@@ -69,10 +69,15 @@ const App: React.FC =() => {
   }, [taskList])
 
   //Сортировка (Sort)
-  const sortedTask = [...taskList].sort((a, b) => {
-    const priorityOrder: Record<string, number> = { 'Важно': 1, 'Среднее': 2, 'Не срочно': 3};
-    return priorityOrder[a.priority] - priorityOrder[b.priority];
-  });
+  const PRIORITY_ORDER: Record<Priority, number> = {
+    "Важно": 1,
+    "Среднее": 2,
+    "Не срочно": 3
+  };
+
+  const sortedTask = [...taskList].sort(
+    (a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]
+    );
 
   return (
     <div className={s.container}>
@@ -96,7 +101,7 @@ const App: React.FC =() => {
           />
         ))}
       </ul>
-      
+
       <div className={s.stats}>
         <span>Всего задач: {stats.total}</span>
         <span>🔥 Важных: {stats.important}</span>
