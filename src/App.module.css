@@ -10,49 +10,6 @@
   padding: 20px;
 }
 
-/* Карточка с формой */
-.formCard {
-  background: #ffffff;
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border: 1px solid #e2e8f0;
-}
-
-/* Красивые инпуты */
-.inputField, .selectField {
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  font-size: 16px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.inputFied:focus {
-  border-color: #3b82f6;
-}
-
-/* Кнопка добавить */
-.addButton {
-  background-color: #3b82f6;
-  color: white;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.addButton:hover {
-  background-color: #2563eb;
-}
-
 /* Список задач */
 .list {
   list-style: none;
@@ -60,33 +17,6 @@
   margin-top: 24px;
 }
 
-/* Каждая отдельная задача */
-.taskItem {
-  background: white;
-  margin-bottom: 12px;
-  padding: 16px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #e2e8f0;
-  animation: fadeIn 0.3s ease;
-}
-
-/* Кнопка удаления */
-
-.deleteButton {
-  background: #fee2e2;
-  color: #ef4444;
-  border: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.deleteButton:hover {
-  background: #fecaca;
-}
 
 /* Кнопка очистки */
 .clearAllButton {
@@ -111,9 +41,3 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/*Статус задач*/
-.stats{
-  color: #788191;
-  display: flex;
-  gap: 30px;
-}

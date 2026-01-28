@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState, type ChangeEvent } from "react";
-import Tippy from "@tippyjs/react";
-import 'tippy.js/dist/tippy.css';
 
 import s from "./App.module.css";
+import { TaskItem } from "./components/TaskItem";
+import { TaskForm } from "./components/TaskForm";
+import { TaskStats } from './components/TaskStats';
 
-type Priority = "Важно" | "Среднее" | "Не срочно";
+export type Priority = "Важно" | "Среднее" | "Не срочно";
 
-interface ITask {
+export interface ITask {
   title: string;
   priority: Priority;
 }
@@ -69,59 +70,41 @@ const App: React.FC =() => {
   }, [taskList])
 
   //Сортировка (Sort)
-  const sortedTask = [...taskList].sort((a, b) => {
-    const priorityOrder: Record<string, number> = { 'Важно': 1, 'Среднее': 2, 'Не срочно': 3};
-    return priorityOrder[a.priority] - priorityOrder[b.priority];
-  });
+  const PRIORITY_ORDER: Record<Priority, number> = {
+    "Важно": 1,
+    "Среднее": 2,
+    "Не срочно": 3
+  };
+
+  const sortedTask = [...taskList].sort(
+    (a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]
+    );
 
   return (
     <div className={s.container}>
       <h1 style={{ textAlign: 'center', marginBottom: '20px'}}>Мой список дел!</h1>
-      <div className={s.formCard}>
-      <input
-      className={s.inputField}
-      type="text"
-      placeholder="Что нужно сделать?"
-      value={taskInput}
-      onChange={handleInputChange}      
+
+      <TaskForm
+      taskInput={taskInput}
+      selectInput={selectInput}
+      onInputChange={handleInputChange}
+      onSelectChange={handlePriorityChange}
+      onAddTask={addTask}
       />
-
-      <select
-      className={s.selectField}
-      value={selectInput}
-      onChange={handlePriorityChange}
-      >
-        <option value="Важно">Важно</option>
-        <option value="Среднее">Среднее</option>
-        <option value="Не срочно">Не срочно</option>
-      </select>
-
-      <button className={s.addButton} onClick={addTask}>
-        Добавить задачу
-      </button>
-      </div>
 
       <ul className={s.list}>
         {sortedTask.map((task, index) => (
-          <li key={index} className={s.taskItem}>
-            <div>
-              <strong style={{ display: 'block', fontSize: '18px'}}>{task.title}</strong>
-              <small style={{
-                color: task.priority === 'Важно' ? '#ef4444' : '#64748b', fontWeight: 'bold'
-              }}>{task.priority}</small>
-            </div>
-            <Tippy content="Это уладит задачу навсегда">
-            <button className={s.deleteButton} 
-            onClick={() => deleteTask(index)}            
-            >Удалить</button>
-            </Tippy>
-          </li>
+          <TaskItem
+          key={index}
+          task={task}
+          index={index}
+          onDelete={deleteTask}
+          />
         ))}
       </ul>
-      <div className={s.stats}>
-        <span>Всего задач: {stats.total}</span>
-        <span>🔥 Важных: {stats.important}</span>
-      </div>
+
+      <TaskStats data={stats} />
+
       <button className={s.clearAllButton} onClick={clearAll}>Очистить все</button>
     </div>
   )
