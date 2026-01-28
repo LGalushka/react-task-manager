@@ -10,17 +10,27 @@ interface TaskItemProps {
 }
 
 const priorityClassMap: Record<ITask['priority'], string> = {
-  'Важно': s['important'],
-  'Среднее': s['medium'],
-  'Не срочно': s['low'],
+  'Важно': s.important,
+  'Среднее': s.medium,
+  'Не срочно': s.low,
 };
 
 
 export const TaskItem: FC<TaskItemProps> = ({ task, index, onDelete }) => {
   return (
-    <div className={`${s.item} ${priorityClassMap[task.priority]}`}>
-      <span>{task.title}</span>
-      <button onClick={() => onDelete(index)}>❌</button>
-    </div>
-  )
-}
+    <li className={s.taskItem}>
+      <div className={s.content}>
+        <strong className={s.title}>{task.title}</strong>
+        <small className={priorityClassMap[task.priority]}>
+            {task.priority}
+        </small>
+      </div>
+      <button
+      className={s.deleteButton}
+      onClick={() => onDelete(index)}
+      >
+        Удалить
+      </button>
+    </li>
+  );
+};

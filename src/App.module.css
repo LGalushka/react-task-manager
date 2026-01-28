@@ -60,33 +60,6 @@
   margin-top: 24px;
 }
 
-/* Каждая отдельная задача */
-.taskItem {
-  background: white;
-  margin-bottom: 12px;
-  padding: 16px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #e2e8f0;
-  animation: fadeIn 0.3s ease;
-}
-
-/* Кнопка удаления */
-
-.deleteButton {
-  background: #fee2e2;
-  color: #ef4444;
-  border: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.deleteButton:hover {
-  background: #fecaca;
-}
 
 /* Кнопка очистки */
 .clearAllButton {
