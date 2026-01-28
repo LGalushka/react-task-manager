@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useState, type ChangeEvent } from "react";
 
 import s from "./App.module.css";
 import { TaskItem } from "./components/TaskItem";
+import { TaskForm } from "./components/TaskForm";
 
-type Priority = "Важно" | "Среднее" | "Не срочно";
+export type Priority = "Важно" | "Среднее" | "Не срочно";
 
 export interface ITask {
   title: string;
@@ -76,29 +77,14 @@ const App: React.FC =() => {
   return (
     <div className={s.container}>
       <h1 style={{ textAlign: 'center', marginBottom: '20px'}}>Мой список дел!</h1>
-      <div className={s.formCard}>
-      <input
-      className={s.inputField}
-      type="text"
-      placeholder="Что нужно сделать?"
-      value={taskInput}
-      onChange={handleInputChange}      
+
+      <TaskForm
+      taskInput={taskInput}
+      selectInput={selectInput}
+      onInputChange={handleInputChange}
+      onSelectChange={handlePriorityChange}
+      onAddTask={addTask}
       />
-
-      <select
-      className={s.selectField}
-      value={selectInput}
-      onChange={handlePriorityChange}
-      >
-        <option value="Важно">Важно</option>
-        <option value="Среднее">Среднее</option>
-        <option value="Не срочно">Не срочно</option>
-      </select>
-
-      <button className={s.addButton} onClick={addTask}>
-        Добавить задачу
-      </button>
-      </div>
 
       <ul className={s.list}>
         {sortedTask.map((task, index) => (
@@ -110,6 +96,7 @@ const App: React.FC =() => {
           />
         ))}
       </ul>
+      
       <div className={s.stats}>
         <span>Всего задач: {stats.total}</span>
         <span>🔥 Важных: {stats.important}</span>
