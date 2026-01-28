@@ -41,9 +41,3 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/*Статус задач*/
-.stats{
-  color: #788191;
-  display: flex;
-  gap: 30px;
-}

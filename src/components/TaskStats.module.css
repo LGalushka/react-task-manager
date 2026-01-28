@@ -1,0 +1,9 @@
+/*Статус задач*/
+.stats {
+  display: flex;
+  gap: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #6c6e74;
+  margin-bottom: 16px;
+}

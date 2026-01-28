@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState, type ChangeEvent } from "react";
 import s from "./App.module.css";
 import { TaskItem } from "./components/TaskItem";
 import { TaskForm } from "./components/TaskForm";
+import { TaskStats } from './components/TaskStats';
 
 export type Priority = "Важно" | "Среднее" | "Не срочно";
 
@@ -102,10 +103,8 @@ const App: React.FC =() => {
         ))}
       </ul>
 
-      <div className={s.stats}>
-        <span>Всего задач: {stats.total}</span>
-        <span>🔥 Важных: {stats.important}</span>
-      </div>
+      <TaskStats data={stats} />
+
       <button className={s.clearAllButton} onClick={clearAll}>Очистить все</button>
     </div>
   )
